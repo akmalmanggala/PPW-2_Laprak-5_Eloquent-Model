@@ -13,4 +13,5 @@ class Buku extends Model
     protected $casts = [
         'tgl_terbit' => 'date',
     ];
+    protected $fillable = ['judul', 'penulis', 'harga', 'tgl_terbit'];
 }

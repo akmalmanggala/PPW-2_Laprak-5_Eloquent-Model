@@ -41,15 +41,19 @@ class BukuController extends Controller
      */
     public function create()
     {
-        //
+        return view('buku.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $buku = new Buku();
+        $buku->judul = $request->input('judul');
+        $buku->penulis = $request->input('penulis');
+        $buku->harga = $request->input('harga');
+        $buku->tgl_terbit = $request->input('tgl_terbit');
+        $buku->save();
+
+        return redirect()->route('buku.index');
     }
 
     /**
@@ -61,19 +65,20 @@ class BukuController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show the form for editing the specified resource.    
      */
     public function edit(string $id)
-    {
-        //
+    {   
+        $buku = Buku::find($id);
+        return view('buku.edit', compact('buku'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        $buku = Buku::find($id);
+        $buku->update($request->all());
+
+        return redirect()->route('buku.index');
     }
 
     /**
@@ -81,6 +86,10 @@ class BukuController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $buku = Buku::find($id);
+        if ($buku) {
+            $buku->delete();
+        }
+        return redirect()->route('buku.index');
     }
 }

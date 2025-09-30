@@ -1,14 +1,7 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <title>Data Buku</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    </head>
-    <body>
-        <div class="container d-flex justify-content-center mt-3" style="min-height: 100vh;">
+@extends('buku.layout')
+
+@section('content')
+<div class="container d-flex justify-content-center mt-3" style="min-height: 100vh;">
             <div class="w-100">
                 <h1 class="text-center mb-4">Top 5 Buku Terbaru</h1>
                 <table class="table table-striped table-bordered mb-5 mx-auto">
@@ -30,13 +23,27 @@
                             <td>{{ $buku->penulis }}</td>
                             <td>{{ "Rp. ".number_format($buku->harga, 2, ',', '.') }}</td>
                             <td>{{ $buku->tgl_terbit->format('d-m-Y') }}</td>
-                            <td>Berhasil</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ route('buku.edit', $buku->id) }}" class="btn btn-success btn-sm">Edit</a>
+                                    <form action="{{ route('buku.destroy', $buku->id) }}" method="POST" class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button onclick="return confirm('Apakah Anda yakin ingin menghapus buku ini?')" type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                    </form>
+                                </div>
+                            </td>   
                         </tr>
                         @endforeach
                     </tbody>
                 </table>
                 <hr>
                 <h1 class="text-center mb-4">Data Semua Buku</h1>
+
+                <div class="mb-4">
+                    <a href="{{ route('buku.create') }}" class="btn btn-primary">Tambah Buku</a>
+                </div>
+                    
                 <div class="row mb-4 align-items-center">
                     <div class="col-md-6">
                         <form method="GET" class="d-inline">
@@ -83,12 +90,21 @@
                                 <td>{{ $buku->penulis }}</td>
                                 <td>{{ "Rp. ".number_format($buku->harga, 2, ',', '.') }}</td>
                                 <td>{{ $buku->tgl_terbit->format('d-m-Y') }}</td>
-                                <td>Berhasil</td>
+                                <td><div class="d-flex gap-2">
+                                        <a href="{{ route('buku.edit', $buku->id) }}" class="btn btn-success btn-sm">Edit</a>
+                                        <form action="{{ route('buku.destroy', $buku->id) }}" method="POST" class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button onclick="return confirm('Apakah Anda yakin ingin menghapus buku ini?')" type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                        </form>
+                                    </div>
+                                </td>
                             </tr>
                             @endforeach
                         @endif
                     </tbody>
                 </table>
+                
                 <div class="row justify-content-center mb-4">
                     <div class="col-md-6">
                         <div class="card shadow">
@@ -106,6 +122,5 @@
                 </div>
             </div>
         </div>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    </body>
-    </html>
+@endsection
+
